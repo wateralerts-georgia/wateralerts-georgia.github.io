@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>წყლის გათიშვის შეტყობინებები</title>
+<meta name="description" content="უფასო შეტყობინება ელფოსტაზე, როცა თქვენს ქუჩაზე წყალი წყდება. თბილისი და რუსთავი.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%230b6e8f' d='M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z'/></svg>">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f3f7f8; --card: #ffffff; --ink: #12262d; --soft: #4b626a;
+  --line: #c3d1d6; --accent: #0b6e8f; --on-accent: #ffffff; --bad: #a83220;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d181c; --card: #15242a; --ink: #e8f0f2; --soft: #a2b6bd;
+    --line: #37505a; --accent: #6cc5e2; --on-accent: #06222c; --bad: #ff9c8a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 1.0625rem/1.6 system-ui, "Segoe UI", "Noto Sans Georgian", Sylfaen, sans-serif;
+}
+main { max-width: 35rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+header { display: flex; justify-content: flex-end; margin-bottom: 1.5rem; }
+h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.25; margin: 0 0 .75rem; text-wrap: balance; }
+h2 { font-size: 1.15rem; margin: 2.5rem 0 .5rem; }
+.lead, .hint, .small { color: var(--soft); }
+.lead { margin: 0 0 1.75rem; }
+form { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.field { margin-bottom: 1.25rem; }
+select, input {
+  width: 100%; min-height: 48px; padding: .6rem .75rem; font: inherit;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+}
+.hint { font-size: .95rem; margin: .4rem 0 0; }
+.error { color: var(--bad); font-weight: 600; margin: .4rem 0 0; }
+button { min-height: 48px; font: inherit; border-radius: 8px; cursor: pointer; padding: .6rem 1rem; }
+.primary { width: 100%; font-weight: 600; color: var(--on-accent); background: var(--accent); border: 1px solid var(--accent); }
+.quiet { color: var(--accent); background: transparent; border: 1px solid var(--line); }
+.primary:hover, .quiet:hover { filter: brightness(1.08); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#ready { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+#ready p { margin: 0 0 .75rem; }
+dl { margin: 0 0 1rem; }
+dt { color: var(--soft); font-size: .95rem; }
+dd { margin: 0 0 .6rem; overflow-wrap: anywhere; user-select: all; }
+ol { padding-left: 1.4rem; margin: 0; }
+li { margin-bottom: .4rem; }
+a { color: var(--accent); }
+.small { font-size: .95rem; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header><button class="quiet" id="lang" type="button" lang="en">English</button></header>
+
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+
+  <p id="closed" class="error" data-t="closed" hidden></p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="city" data-t="city"></label>
+      <select id="city"><option>თბილისი</option><option>რუსთავი</option></select>
+    </div>
+    <div class="field">
+      <label for="street" data-t="street"></label>
+      <input id="street" maxlength="60" autocomplete="off" aria-describedby="hint error">
+      <p class="hint" id="hint" data-t="hint"></p>
+      <p class="error" id="error" role="alert" data-t="invalid" hidden></p>
+    </div>
+    <button class="primary" data-t="submit"></button>
+
+    <div id="ready" hidden>
+      <p data-t="opened"></p>
+      <p><button class="quiet" id="gmail" type="button" data-t="gmail"></button></p>
+      <p data-t="manual"></p>
+      <dl>
+        <dt data-t="to"></dt><dd id="to"></dd>
+        <dt data-t="subject"></dt><dd id="subject"></dd>
+      </dl>
+    </div>
+  </form>
+
+  <h2 data-t="howTitle"></h2>
+  <ol><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ol>
+
+  <h2 data-t="stopTitle"></h2>
+  <p data-t="stop"></p>
+
+  <h2 data-t="knowTitle"></h2>
+  <p class="small" data-t="privacy"></p>
+  <p class="small" data-t="late"></p>
+  <p class="small"><span data-t="unofficial"></span>
+    <a href="https://www.gwp.ge/ka/news/nonscheduled-works">gwp.ge</a> ·
+    <a href="https://github.com/wateralerts-georgia/wateralerts-georgia.github.io" data-t="code"></a></p>
+</main>
+
+<script>
+const ALERTS_EMAIL = "__ALERTS_EMAIL__";
+
+const TEXT = {
+  ka: {
+    title: "გაიგეთ, როცა თქვენს ქუჩაზე წყალი წყდება",
+    lead: "უფასო შეტყობინება ელფოსტაზე, როცა GWP თქვენს ქუჩაზე წყლის გათიშვას გამოაცხადებს.",
+    closed: "გამოწერა ჯერ არ არის გახსნილი. სცადეთ მოგვიანებით.",
+    city: "ქალაქი",
+    street: "ქუჩა",
+    hint: "ჩაწერეთ ქართულად. საკმარისია გვარი ან სახელწოდება, მაგალითად: კოსტავა",
+    invalid: "ჩაწერეთ ქუჩის სახელი ქართული ასოებით.",
+    submit: "წერილის მომზადება",
+    opened: "გაიხსნა მზა წერილი. გააგზავნეთ უცვლელად და გამოწერა დასრულებულია.",
+    gmail: "Gmail-ში გახსნა",
+    manual: "თუ არაფერი გაიხსნა, თავად გააგზავნეთ წერილი ამ მონაცემებით:",
+    to: "მიმღები", subject: "სათაური",
+    howTitle: "როგორ მუშაობს",
+    how1: "აირჩიეთ ქალაქი და ჩაწერეთ ქუჩა.",
+    how2: "გააგზავნეთ მზა წერილი იმ მისამართიდან, სადაც შეტყობინებების მიღება გსურთ.",
+    how3: "დადასტურებას, ჩვეულებრივ, დაახლოებით 30 წუთში მიიღებთ. თუ არ ჩანს, შეამოწმეთ სპამი.",
+    stopTitle: "გაუქმება",
+    stop: "ნებისმიერ შეტყობინებას უპასუხეთ სიტყვით: stop",
+    knowTitle: "რა უნდა იცოდეთ",
+    privacy: "ვინახავთ მხოლოდ თქვენს ელფოსტას და არჩეულ ქუჩებს. გაუქმებისას ორივე იშლება.",
+    late: "შეტყობინებამ შეიძლება დაიგვიანოს ან საერთოდ არ მოვიდეს, ამიტომ მხოლოდ მას ნუ დაეყრდნობით.",
+    unofficial: "არაოფიციალური პროექტი, არ არის დაკავშირებული GWP-სთან. ოფიციალური ინფორმაცია:",
+    code: "კოდი",
+  },
+  en: {
+    title: "Know when the water goes off on your street",
+    lead: "A free email when GWP announces a water outage on your street.",
+    closed: "Sign-up isn't open yet. Please try again later.",
+    city: "City",
+    street: "Street",
+    hint: "Write it in Georgian. The surname or main name is enough, for example: კოსტავა",
+    invalid: "Write the street name in Georgian letters.",
+    submit: "Prepare the email",
+    opened: "A ready-written email has opened. Send it unchanged and you're signed up.",
+    gmail: "Open in Gmail",
+    manual: "If nothing opened, send an email yourself with these details:",
+    to: "To", subject: "Subject",
+    howTitle: "How it works",
+    how1: "Choose your city and enter your street.",
+    how2: "Send the ready-written email from the address where you want alerts.",
+    how3: "A confirmation usually arrives within about 30 minutes. If you can't see it, check spam.",
+    stopTitle: "Stopping",
+    stop: "Reply to any alert with the word: stop",
+    knowTitle: "Good to know",
+    privacy: "Only your email address and chosen streets are stored. Both are deleted when you stop.",
+    late: "Alerts can be late or fail to arrive, so don't rely on them alone.",
+    unofficial: "Unofficial project, not affiliated with GWP. Official information:",
+    code: "Source code",
+  },
+};
+const GENERIC = new Set(("ქუჩა ქუჩის ქუჩაზე ქუჩები გამზირი გამზირის გამზირზე გამზ შესახვევი შესახვევის შეს " +
+  "ჩიხი ჩიხის მოედანი მოედნის მიკრორაიონი მიკრორაიონის მკრ კვარტალი კვარტლის კორპუსი " +
+  "კორპ ბინა სახლი დასახლება დასახლების").split(" "));
+
+const $ = (id) => document.getElementById(id);
+const open = ALERTS_EMAIL.includes("@");
+let lang = "ka";
+
+function show(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  document.title = TEXT[lang].title;
+  for (const el of document.querySelectorAll("[data-t]")) el.textContent = TEXT[lang][el.dataset.t];
+  $("lang").textContent = lang === "ka" ? "English" : "ქართული";
+  $("lang").lang = lang === "ka" ? "en" : "ka";
+}
+
+const cleanStreet = () => $("street").value.replace(/[^ა-ჰ0-9 .\-]/g, " ").replace(/\s+/g, " ").trim();
+const hasName = (street) => (street.match(/[ა-ჰ]+/g) || []).some((w) => w.length >= 3 && !GENERIC.has(w));
+
+$("lang").addEventListener("click", () => show(lang === "ka" ? "en" : "ka"));
+$("street").addEventListener("input", () => { $("error").hidden = true; $("ready").hidden = true; });
+$("city").addEventListener("change", () => { $("ready").hidden = true; });
+
+$("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const street = cleanStreet();
+  const valid = hasName(street);
+  $("error").hidden = valid;
+  $("street").setAttribute("aria-invalid", String(!valid));
+  if (!valid) return $("street").focus();
+
+  const subject = `GWP alerts | ${$("city").value} | ${street}`;
+  $("to").textContent = ALERTS_EMAIL;
+  $("subject").textContent = subject;
+  $("ready").hidden = false;
+  $("gmail").onclick = () => window.open(
+    `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(ALERTS_EMAIL)}&su=${encodeURIComponent(subject)}`,
+    "_blank", "noopener");
+  location.href = `mailto:${ALERTS_EMAIL}?subject=${encodeURIComponent(subject)}`;
+});
+
+$("closed").hidden = open;
+$("form").hidden = !open;
+show("ka");
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+name: Publish page
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [site/**, .github/workflows/page.yml]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: page
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Add the alerts address
+        env:
+          ALERTS_EMAIL: ${{ secrets.ALERTS_EMAIL }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          page = pathlib.Path("site/index.html")
+          address = os.environ["ALERTS_EMAIL"].strip()
+          page.write_text(page.read_text("utf-8").replace("__ALERTS_EMAIL__", address), "utf-8")
+          PY
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
