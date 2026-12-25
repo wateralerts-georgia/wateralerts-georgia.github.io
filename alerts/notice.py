@@ -114,11 +114,11 @@ def _headline(notice: Notice) -> str:
     if notice.kind == DELAYED:
         return f"აღდგენა გადაიდო, {_time(end)}-მდე" if end else "წყლის აღდგენა გადაიდო"
     if start and end:
-        return f"წყალი არ იქნება {_range(start, end)}"
+        return f"წყალი წყდება {_range(start, end)}"
     if end:
-        return f"წყალი არ იქნება {_time(end)}-მდე"
+        return f"წყალი წყდება {_time(end)}-მდე"
     if start:
-        return f"წყალი არ იქნება {_time(start)}-დან"
+        return f"წყალი წყდება {_time(start)}-დან"
     return "წყალი გათიშულია"
 
 
