@@ -67,7 +67,7 @@ a { color: var(--accent); }
   <form id="form" novalidate>
     <div class="field">
       <label for="city" data-t="city"></label>
-      <select id="city"><option>თბილისი</option><option>რუსთავი</option></select>
+      <select id="city"><option value="თბილისი" data-t="tbilisi"></option><option value="რუსთავი" data-t="rustavi"></option></select>
     </div>
     <div class="field">
       <label for="street" data-t="street"></label>
@@ -110,7 +110,7 @@ const TEXT = {
     title: "გაიგეთ, როცა თქვენს ქუჩაზე წყალი წყდება",
     lead: "უფასო შეტყობინება ელფოსტაზე, როცა GWP თქვენს ქუჩაზე წყლის გათიშვას გამოაცხადებს.",
     closed: "გამოწერა ჯერ არ არის გახსნილი. სცადეთ მოგვიანებით.",
-    city: "ქალაქი",
+    city: "ქალაქი", tbilisi: "თბილისი", rustavi: "რუსთავი",
     street: "ქუჩა",
     hint: "ჩაწერეთ ქართულად. საკმარისია გვარი ან სახელწოდება, მაგალითად: კოსტავა",
     invalid: "ჩაწერეთ ქუჩის სახელი ქართული ასოებით.",
@@ -135,7 +135,7 @@ const TEXT = {
     title: "Know when the water goes off on your street",
     lead: "A free email when GWP announces a water outage on your street.",
     closed: "Sign-up isn't open yet. Please try again later.",
-    city: "City",
+    city: "City", tbilisi: "Tbilisi", rustavi: "Rustavi",
     street: "Street",
     hint: "Write it in Georgian. The surname or main name is enough, for example: კოსტავა",
     invalid: "Write the street name in Georgian letters.",
